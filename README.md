@@ -37,6 +37,12 @@ Developed on Python 3.15.2.
    - Windows (PowerShell): `.\.venv\Scripts\Activate.ps1`
    - macOS/Linux: `source .venv/bin/activate`
 4. Install the packages: `python -m pip install -r requirements.txt`
+5. Install this project, so scripts can import `simulation`: `python -m pip install -e .`
+
+Scripts then run from the Run button or the terminal, from any folder.
+
+To update the pinned versions after installing a package:
+`python -m pip freeze --exclude adaptive-household-sampling | Set-Content -Encoding ascii requirements.txt`
 
 ## Packages
 

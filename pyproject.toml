@@ -1,0 +1,15 @@
+# Makes the simulation/ package importable from any script.
+# Install once, inside the .venv:  python -m pip install -e .
+# Package versions are pinned in requirements.txt, not here.
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "adaptive-household-sampling"
+version = "0.1.0"
+requires-python = ">=3.11"
+
+[tool.hatch.build.targets.wheel]
+packages = ["simulation"]
