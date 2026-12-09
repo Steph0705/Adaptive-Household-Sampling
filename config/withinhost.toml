@@ -23,6 +23,3 @@ vl_peak = 8.14
 growth_rate = 2.69
 decline_rate = 0.95
 floor = 0.0
-
-[transmission]
-target_sar = 0.30   # placeholder value
