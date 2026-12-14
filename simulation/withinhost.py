@@ -1,7 +1,11 @@
 """WITHIN-HOST VIRAL LOAD CURVE
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Constructing the viral load trajectory for one variant.
 The curve is the truth. The limit of detection (LOD) is not used here.
 The LOD belongs to the observation step.
+
+@author: Stephanie Pearce, University of Oxford
+@date: 09-12-2026
 """
 
 import tomllib
