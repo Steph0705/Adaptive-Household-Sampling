@@ -19,7 +19,8 @@ from simulation.withinhost import Trajectory, load_trajectory
 CONFIG_PATH = Path(__file__).resolve().parents[1] / "config" / "transmission.toml"
 
 
-# Fixed parameters 
+# Fixed parameters
+# ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 def beta_w_from_sar(sar, area):
     """beta_w = -ln(1 - SAR) / A_L.
@@ -58,18 +59,19 @@ class Transmission:
 
 
 # Household rates (depending on household state at time t)
+# ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 def infector_rates(t, t_inf, n_s, params):
     """lambda_i(t) = n_s(t) * beta_w * L_i(t - t_i), one value per infected person."""
     return n_s * params.pair_rate(t - np.asarray(t_inf, dtype=float))
 
 
-def total_rate(t, t_inf, n_s, params):
+def total_rate(t, t_inf, n_s, params):     # not used to simulate; tests and plotting
     """lambda_total(t) = sum over infected people of lambda_i(t)."""
     return infector_rates(t, t_inf, n_s, params).sum()
 
 
-def infector_probs(t, t_inf, params):
+def infector_probs(t, t_inf, params):      # not used to simulate; tests and plotting
     """P(i is the infector | event at t) = L_i / sum over k of L_k."""
     rates = params.pair_rate(t - np.asarray(t_inf, dtype=float))
     return rates / rates.sum()
@@ -87,6 +89,7 @@ def rate_bound(n_s, n_inf, params):
 
 
 # Thinning algorithm to simulate TIPP transmission in one household
+# ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 @dataclass(frozen=True)
 class HouseholdOutbreak:
@@ -160,6 +163,7 @@ def simulate_household(n_h, params, rng, seed_times=(0.0,)):
 
 
 # Config
+# ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 def load_target_sar(path=CONFIG_PATH):
     """Read target_sar from the [transmission] table of config/transmission.toml."""
