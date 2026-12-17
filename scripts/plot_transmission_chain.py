@@ -6,9 +6,7 @@ from simulation.transmission import load_transmission, simulate_household
 VARIANT = "alpha"
 SEED = 30                   # change to see different households
 SCENARIOS = [               # (n_h, seed_times in days)
-    (2, (0,)),
-    (5, (0,)),
-    (6, (0, 2))
+    (10, (0, 2)),
 ]
 CURVE_HEIGHT = 0.75         # height of the peak, where 1 = gap between rows
 
@@ -21,7 +19,8 @@ curve = scale * traj.log10_vl(tau)
 
 rng = np.random.default_rng(SEED)
 fig, axes = plt.subplots(len(SCENARIOS), 1, sharex = True, figsize = (9, 11),
-                         height_ratios = [n_h for n_h, _ in SCENARIOS])
+                         height_ratios = [n_h for n_h, _ in SCENARIOS], squeeze = False)
+axes = axes[:, 0]
 
 # One panel per household
 for ax, (n_h, seed_times) in zip(axes, SCENARIOS):
